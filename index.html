@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Commands & Cloning Process Documentation</title>
+    <!-- <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h1 {
+            font-size: 22px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+            color: #ecf0f1;
+        }
+
+        .sidebar nav ul {
+            list-style: none;
+        }
+
+        .sidebar nav li {
+            margin-bottom: 8px;
+        }
+
+        .sidebar nav a {
+            color: #bdc3c7;
+            text-decoration: none;
+            display: block;
+            padding: 10px 15px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .sidebar nav a:hover {
+            background-color: #3498db;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 40px;
+            max-width: calc(100% - 280px);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 40px;
+            margin: -40px -40px 40px -40px;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .section {
+            background: white;
+            margin-bottom: 30px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #3498db;
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .section h3 {
+            color: #34495e;
+            margin: 25px 0 15px 0;
+            font-size: 1.3em;
+        }
+
+        .section h4 {
+            color: #7f8c8d;
+            margin: 20px 0 10px 0;
+            font-size: 1.1em;
+        }
+
+        /* Code Blocks */
+        pre {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+            font-family: 'Courier New', Consolas, monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        code {
+            background: #ecf0f1;
+            color: #e74c3c;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Consolas, monospace;
+            font-size: 0.9em;
+        }
+
+        pre code {
+            background: none;
+            color: #ecf0f1;
+            padding: 0;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        /* Highlight Boxes */
+        .highlight {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border: 1px solid #dee2e6;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .warning {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: 1px solid #ffeaa7;
+            border-left: 4px solid #f39c12;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .info {
+            background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+            border: 1px solid #bee5eb;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                max-width: 100%;
+                padding: 20px;
+            }
+
+            .header {
+                margin: -20px -20px 20px -20px;
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            pre {
+                font-size: 12px;
+                padding: 15px;
+            }
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        th {
+            background: #34495e;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+    </style> -->
+</head>
+<body>
+    <div class="container">
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h1>Git Commands & Cloning Process</h1>
+                <p>Complete guide to Git version control system with practical examples</p>
+            </header>
+
+            <!-- Git Setup Section -->
+            <section id="setup" class="section">
+                <h2>🔧 Git Setup (First-Time Configuration)</h2>
+                <p>Before you start using Git, you need to configure your identity. This information will be used in every commit you make.</p>
+                
+                <h3>Basic Configuration</h3>
+                <pre>Set your name and email (required for commits)
+git config --global user.name "Your Name"
+git config --global user.email "your.email@example.com"
+
+Check your configuration
+git config --list
+
+ Set default editor (optional)
+git config --global core.editor "code --wait"</pre>
+
+                <div class="info">
+                    <strong>💡 Pro Tip:</strong> Use the same email address that you use for your GitHub account to ensure proper attribution.
+                </div>
+            </section>
+
+            <!-- Cloning Section -->
+            <section id="cloning" class="section">
+                <h2>📥 Repository Cloning Process</h2>
+                
+                <h3>Basic Clone Commands</h3>
+                <pre><code># Clone a repository to your local machine
+git clone https://github.com/username/repository-name.git
+
+# Clone into a specific folder name
+git clone https://github.com/username/repository-name.git my-folder-name
+
+# Clone only the latest commit (faster for large repos)
+git clone --depth 1 https://github.com/username/repository-name.git
+
+# Clone a specific branch
+git clone -b branch-name https://github.com/username/repository-name.git</code></pre>
+
+                <h3>Clone Your Portfolio Repository</h3>
+                <pre><code># For your portfolio repository (Anu516)
+git clone https://github.com/yourusername/Anu516.git
+cd Anu516
+
+# Check the current structure
+ls -la</code></pre>
+
+                <div class="highlight">
+                    <strong>✅ What happens when you clone:</strong>
+                    <ul>
+                        <li>Creates a local copy of the entire repository</li>
+                        <li>Downloads all commit history</li>
+                        <li>Sets up remote connection to origin</li>
+                        <li>Creates a working directory with latest files</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Essential Commands -->
+            <section id="essential" class="section">
+                <h2>⚡ Essential Git Commands</h2>
+
+                <h3>Checking Status and Changes</h3>
+                <pre><code># Check status of your working directory
+git status
+
+# See what files have changed
+git diff
+
+# See staged changes
+git diff --staged
+
+# See commit history
+git log
+git log --oneline  # Compact view
+git log --graph    # Visual representation</code></pre>
+
+                <h3>Adding and Committing Changes</h3>
+                <pre><code># Add specific files
+git add filename.html
+git add static/css/style.css
+
+# Add all changes
+git add .
+
+# Add all files in current directory
+git add *
+
+# Commit with a message
+git commit -m "Add portfolio page with responsive design"
+
+# Add and commit in one step (for tracked files)
+git commit -am "Update contact form styling"</code></pre>
+
+                <h3>Pushing and Pulling Changes</h3>
+                <pre><code># Push to main branch (most common)
+git push origin main
+
+# First time push (set upstream)
+git push -u origin main
+
+# Get latest changes from GitHub
+git pull origin main
+
+# Fetch changes without merging
+git fetch origin</code></pre>
+            </section>
+
+            <!-- Complete Workflow -->
+            <section id="workflow" class="section">
+                <h2>🔄 Complete Development Workflow</h2>
+
+                <h3>Initial Setup (First Time)</h3>
+                <div class="highlight">
+                    <h4>Step-by-Step Process:</h4>
+                    <ol>
+                        <li><strong>Clone repository:</strong></li>
+                    </ol>
+                </div>
+                <pre><code>git clone https://github.com/yourusername/Anu516.git
+cd Anu516</code></pre>
+
+                <div class="highlight">
+                    <ol start="2">
+                        <li><strong>Make your changes:</strong> Edit HTML, CSS, add new files</li>
+                        <li><strong>Check what changed:</strong></li>
+                    </ol>
+                </div>
+                <pre><code>git status</code></pre>
+
+                <div class="highlight">
+                    <ol start="4">
+                        <li><strong>Stage your changes:</strong></li>
+                    </ol>
+                </div>
+                <pre><code>git add .</code></pre>
+
+                <div class="highlight">
+                    <ol start="5">
+                        <li><strong>Commit with descriptive message:</strong></li>
+                    </ol>
+                </div>
+                <pre><code>git commit -m "Restructure files for GitHub Pages deployment"</code></pre>
+
+                <div class="highlight">
+                    <ol start="6">
+                        <li><strong>Push to GitHub:</strong></li>
+                    </ol>
+                </div>
+                <pre><code>git push origin main</code></pre>
+
+                <h3>Daily Workflow (After Initial Setup)</h3>
+                <pre><code># 1. Pull latest changes (if working from multiple devices)
+git pull origin main
+
+# 2. Make your changes
+# (Edit files, add new content)
+
+# 3. Stage and commit
+git add .
+git commit -m "Update portfolio with new project"
+
+# 4. Push to GitHub
+git push origin main</code></pre>
+            </section>
+
+            <!-- Branch Management -->
+            <section id="branches" class="section">
+                <h2>🌿 Branch Management</h2>
+
+                <h3>Working with Branches</h3>
+                <pre><code># Create and switch to new branch
+git checkout -b new-feature
+
+# Or using newer syntax
+git switch -c new-feature
+
+# Switch between branches
+git checkout main
+git switch main
+
+# List all branches
+git branch
+git branch -a  # Include remote branches
+
+# Merge branch into main
+git checkout main
+git merge new-feature
+
+# Delete branch after merging
+git branch -d new-feature</code></pre>
+
+                <div class="info">
+                    <strong>🌟 Best Practice:</strong> Use descriptive branch names like <code>feature/contact-form</code> or <code>fix/navbar-responsive</code>
+                </div>
+            </section>
+
+            <!-- Portfolio Specific -->
+            <section id="portfolio" class="section">
+                <h2>💼 Portfolio Project Specific Commands</h2>
+
+                <h3>Setting Up Your Portfolio (Anu516 Project)</h3>
+                <pre><code># 1. Clone your repository
+git clone https://github.com/yourusername/Anu516.git
+cd Anu516
+
+# 2. Check current structure
+tree  # or ls -la on Windows
+
+# 3. Move files from templates to root (if needed)
+mv templates/index.html .
+mv templates/portfolio.html .
+
+# 4. Update file paths in HTML files
+# (Edit your HTML files to fix CSS/JS/image paths)
+
+# 5. Stage all changes
+git add .
+
+# 6. Commit the restructuring
+git commit -m "Move HTML files to root and fix asset paths for GitHub Pages"
+
+# 7. Push changes
+git push origin main</code></pre>
+
+                <h3>GitHub Pages Deployment Check</h3>
+                <div class="warning">
+                    <strong>⚠️ After pushing:</strong>
+                    <ol>
+                        <li>Go to your repository on GitHub</li>
+                        <li>Navigate to Settings → Pages</li>
+                        <li>Ensure source is set to "Deploy from a branch"</li>
+                        <li>Select "main" branch and "/ (root)" folder</li>
+                        <li>Your site will be available at: <code>https://yourusername.github.io/Anu516</code></li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Troubleshooting -->
+            <section id="troubleshooting" class="section">
+                <h2>🔧 Common Issues and Solutions</h2>
+
+                <h3>Undoing Changes</h3>
+                <pre><code># Undo changes to a specific file
+git checkout -- filename.html
+
+# Undo all changes since last commit
+git reset --hard HEAD
+
+# Undo last commit but keep changes
+git reset --soft HEAD~1
+
+# Remove files from staging area
+git reset HEAD filename.html</code></pre>
+
+                <h3>Remote Repository Management</h3>
+                <pre><code># Check remote repositories
+git remote -v
+
+# Add a remote repository
+git remote add origin https://github.com/username/repository-name.git
+
+# Change remote URL
+git remote set-url origin https://github.com/username/new-repository-name.git</code></pre>
+
+                <h3>Authentication Issues</h3>
+                <pre><code># Using personal access token
+git clone https://your-token@github.com/username/repository-name.git
+
+# Set up credential helper (Windows)
+git config --global credential.helper manager
+
+# Set up credential helper (Mac)
+git config --global credential.helper osxkeychain</code></pre>
+
+                <h3>Merge Conflicts</h3>
+                <div class="warning">
+                    <strong>When merge conflicts occur:</strong>
+                    <ol>
+                        <li>Git will mark conflicts in your files with special markers</li>
+                        <li>Edit the files to resolve conflicts manually</li>
+                        <li>Remove the conflict markers (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>)</li>
+                        <li>Stage and commit the resolved files</li>
+                    </ol>
+                </div>
+                <pre><code># After resolving conflicts
+git add .
+git commit -m "Resolve merge conflicts"</code></pre>
+            </section>
+
+            <!-- Quick Reference -->
+            <section id="cheatsheet" class="section">
+                <h2>📋 Quick Reference Cheat Sheet</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Description</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>git clone [url]</code></td>
+                            <td>Clone a repository</td>
+                            <td><code>git clone https://github.com/user/repo.git</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>git status</code></td>
+                            <td>Check repository status</td>
+                            <td><code>git status</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>git add .</code></td>
+                            <td>Stage all changes</td>
+                            <td><code>git add .</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>git commit -m "message"</code></td>
+                            <td>Commit staged changes</td>
+                            <td><code>git commit -m "Add new feature"</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>git push origin main</code></td>
+                            <td>Push to remote repository</td>
+                            <td><code>git push origin main</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>git pull origin main</code></td>
+                            <td>Pull latest changes</td>
+                            <td><code>git pull origin main</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>git branch</code></td>
+                            <td>List branches</td>
+                            <td><code>git branch</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>git checkout -b [name]</code></td>
+                            <td>Create and switch branch</td>
+                            <td><code>git checkout -b feature-branch</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+     
+       
+</body>
+</html>
